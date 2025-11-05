@@ -7,7 +7,7 @@ app=express(); //server create
 app.use(cors());
 app.use(express.json());
 
-app.use('/',songRoutes)
+app.use('/api',songRoutes)
 
 
 

@@ -4,10 +4,11 @@ const mongoose=require('mongoose');
 function connectDB(){
     mongoose.connect(process.env.MONGODB_URL)
     .then(()=>{
-        console.log("Connect to db");
+        const dbName = mongoose.connection.db.databaseName;
+        console.log(`Connected to database: ${dbName}`);
     })
     .catch((err)=>{
-        console.log(err);
+        console.log("Database connection error:", err);
     })
 }
 

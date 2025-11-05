@@ -32,10 +32,16 @@ router.get('/songs', async(req,res)=>{
         mood:mood,
     })
 
-    res.status(200).json({
-        message:"Song fetched Sucessfully",
-        songs
-    })
+    // Transform songs to match frontend format (audio -> url)
+    const transformedSongs = songs.map(song => ({
+        id: song._id,
+        title: song.title,
+        artist: song.artist,
+        url: song.audio, // Map audio to url for frontend
+        mood: song.mood
+    }))
+
+    res.status(200).json(transformedSongs) // Return array directly as frontend expects
 })
 
 
